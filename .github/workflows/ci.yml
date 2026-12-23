@@ -16,7 +16,8 @@ jobs:
     # on a maintainer's newer Python (match statements, `X | None` annotations)
     # would break silently for those users, so 3.9 is the floor CI defends.
     name: compile (py${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: setup-python has no Python 3.9 for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
